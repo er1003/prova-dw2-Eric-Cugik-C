@@ -8,6 +8,7 @@ from werkzeug.security import generate_password_hash
 from models.usuario import Usuario
 from dao.usuario_dao import UsuarioDAO
 
+
 auth_bp = Blueprint("auth", __name__)
 
 
