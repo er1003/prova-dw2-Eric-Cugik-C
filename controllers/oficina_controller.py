@@ -37,11 +37,16 @@ def index():
 def editar(id):
     oficina = OficinaDAO.buscar_por_id(id)
 
-    # ===== ITEM 4 ====================================================
-    # O formulario de edicao e enviado para esta rota por POST, mas nada
-    # e gravado. Trate aqui o envio: grave a alteracao e volte a listagem.
-    # =================================================================
-
+    if request.method == "POST":
+        OficinaDAO.atualizar(
+            oficina,
+            request.form["titulo"],
+            request.form["instrutor"],
+            request.form["vagas"]
+        )
+        flash("Oficina atualizada.")
+        return redirect(url_for("oficina.index"))
+    
     return render_template("editar.html", oficina=oficina)
 
 
