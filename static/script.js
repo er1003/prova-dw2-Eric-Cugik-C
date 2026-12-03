@@ -35,14 +35,18 @@ function desenharLista(dados) {
 if (botaoAtualizar && lista) {
 
   botaoAtualizar.addEventListener("click", function () {
-
-    // ===== ITEM 8 ===================================================
-    // Ao clicar no botao, peca a lista a API, no endereco
-    // /api/oficinas, e redesenhe a lista da pagina com o que chegar,
-    // SEM recarregar. Use as funcoes que ja existem neste arquivo.
-    // Se nao for possivel falar com o servidor, avise na tela.
-    // ================================================================
-
-  });
-
+    fetch("/api/oficinas")
+      .then(function (resposta) {
+        if (!resposta.ok) {
+          throw new Error("Erro ao falar com o servidor: " + resposta.status);
+        }
+        return resposta.json();
+      })
+      .then(function (dados) {
+        desenharLista(dados);
+      })
+      .catch(function (erro) {
+        mostrarAviso(erro.message);
+      });
+  }); 
 }
