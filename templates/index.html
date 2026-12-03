@@ -20,11 +20,11 @@
     <p class="aviso-js" id="aviso-js"></p>
   </div>
 
-  <!-- ===== ITEM 2 =====================================================
-       Acima da lista, exiba:
-         - havendo registros, a contagem, no formato:  N registro(s).
-         - nao havendo nenhum, a frase:  Nenhuma oficina cadastrada.
-       ================================================================== -->
+  {% if oficinas %}
+    <p class="contagem">{{ oficinas|length }} registro(s).</p>
+  {% else %}
+    <p class="contagem">Nenhuma oficina cadastrada.</p>
+  {% endif %}
 
   <ul id="lista">
     {% for item in oficinas %}
