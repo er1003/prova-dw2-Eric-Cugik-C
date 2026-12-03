@@ -30,10 +30,14 @@ def listar():
     return jsonify(lista)
 
 
-# ===== ITEM 7 ========================================================
-# Escreva aqui a rota GET /api/oficinas/<id>, que devolve UM registro.
-# Se o id nao existir, a resposta e 404 com {"erro": "Oficina nao encontrada."}.
-# =====================================================================
+@api_bp.route("/oficinas/<int:id>", methods=["GET"])
+def buscar(id):
+    oficina = OficinaDAO.buscar_por_id(id)
+
+    if oficina is None:
+        return jsonify({"erro": "Oficina nao encontrada."}), 404
+
+    return jsonify(oficina.para_dicionario())
 
 
 # ===== ITEM 9 ========================================================
